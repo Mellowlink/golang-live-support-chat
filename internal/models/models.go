@@ -29,7 +29,7 @@ type Storage interface {
 	LoadOpenSessions() ([ChatSession, error])
 	// Message Management
 	SaveMessage(msg Message) error
-	LoadMessageBySession(sessionID string) ([]Message, error)
+	LoadMessagesBySession(sessionID string) ([]Message, error)
 }
 
 // structs ---------------------
