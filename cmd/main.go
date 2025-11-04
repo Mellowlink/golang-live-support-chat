@@ -1,0 +1,1 @@
+// Purpose: main.go of course

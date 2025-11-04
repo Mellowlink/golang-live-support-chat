@@ -1,0 +1,1 @@
+// Purpose: Manage chat sessions, handle messages, and manage user state

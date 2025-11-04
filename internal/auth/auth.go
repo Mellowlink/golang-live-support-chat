@@ -1,0 +1,1 @@
+// Purpose: simulated authentication

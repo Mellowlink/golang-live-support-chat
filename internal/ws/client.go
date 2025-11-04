@@ -1,0 +1,1 @@
+// Purpose: Single websocket connection (either customer or service rep)

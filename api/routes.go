@@ -1,0 +1,1 @@
+// Purpose: all endpoitns, use gorilla mux

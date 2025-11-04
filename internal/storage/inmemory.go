@@ -1,0 +1,1 @@
+// Purpose: Store state for chat sessions and users in thread-safe maps, for temporary testing without a persistent DB instance
