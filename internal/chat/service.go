@@ -100,3 +100,7 @@ func (s *Service) AddCustomerFeedback(sessionID, comment string) (models.ChatSes
 	s.Storage.SaveSession(session)
 	return session, nil
 }
+
+func (s *Service) LoadOpenSessions() ([]models.ChatSession, error) {
+	return s.Storage.LoadOpenSessions()
+}

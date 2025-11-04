@@ -66,7 +66,7 @@ func (s *InMemStore) LoadOpenSessions() ([]models.ChatSession, error) {
 func (s *InMemStore) SaveMessage(msg models.Message) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	s.messages[msg.SessionID] = append(s.message[msg.SessionID], msg)
+	s.messages[msg.SessionID] = append(s.messages[msg.SessionID], msg)
 	return nil
 }
 

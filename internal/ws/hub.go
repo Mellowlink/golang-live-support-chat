@@ -12,19 +12,19 @@ type Hub struct {
 	clients map[string][]*Client
 	mu      sync.RWMutex
 	
-	register       chan *Client
-	unregister     chan *Client
-	inboundMessage chan models.Message
-	broadcast      chan models.Message // (used internally to route messages)
+	Register       chan *Client
+	Unregister     chan *Client
+	InboundMessage chan models.Message
+	Broadcast      chan models.Message // (used internally to route messages)
 }
 
 func NewHub() *Hub {
 	return &Hub{
 		clients:        make(map[string][]*Client),
-		register:       make(chan *Client),
-		unregister:     make(chan *Client),
-		inboundMessage: make(chan models.Message),
-		broadcast:      make(chan models.Message),
+		Register:       make(chan *Client),
+		Unregister:     make(chan *Client),
+		InboundMessage: make(chan models.Message),
+		Broadcast:      make(chan models.Message),
 	}
 }
 
@@ -32,16 +32,16 @@ func (h *Hub) Run() {
 	log.Println("WebSocket Hub started.")
 	for {
 		select {
-		case client := <-h.register:
+		case client := <-h.Register:
 			h.handleRegister(client)
 		
-		case client := <-h.unregister:
+		case client := <-h.Unregister:
 			h.handleUnregister(client)
 		
-		case msg := <-h.inboundMessage:
+		case msg := <-h.InboundMessage:
 			fmt.Printf("Hub received message from %s: %s\n", msg.UserID, msg.Content)
 		
-		case msg := <-h.broadcast:
+		case msg := <-h.Broadcast:
 			h.handleBroadcast(msg)
 		}
 	}

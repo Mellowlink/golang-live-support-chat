@@ -1,7 +1,5 @@
 package ws
 
-package ws
-
 import (
 	"encoding/json"
 	"log"
@@ -17,13 +15,13 @@ type Client struct {
 	Conn *websocket.Conn
 	
 	// for outgoing messages. 
-	send chan []byte 
+	Send chan []byte 
 }
 
-// readPump reads messages from the ws connection and sends them to the Hub.
-func (c *Client) readPump() {
+// ReadPump reads messages from the ws connection and sends them to the Hub.
+func (c *Client) ReadPump() {
 	defer func() {
-		c.Hub.unregister <- c // Signal the Hub to close the connection
+		c.Hub.Unregister <- c // Signal the Hub to close the connection
 		c.Conn.Close()
 	}()
     
@@ -42,13 +40,13 @@ func (c *Client) readPump() {
 		var msg models.Message
 		if err := json.Unmarshal(message, &msg); err == nil {
 			msg.UserID = c.UserID // IMPORTANT: actual sender ID
-			c.Hub.inboundMessage <- msg
+			c.Hub.InboundMessage <- msg
 		}
 	}
 }
 
-// writePump takes messages from the send channel and writes them to the ws connection.
-func (c *Client) writePump() {
+// WritePump takes messages from the send channel and writes them to the ws connection.
+func (c *Client) WritePump() {
 	ticker := time.NewTicker(50 * time.Second)
 	defer func() {
 		ticker.Stop()
@@ -57,7 +55,7 @@ func (c *Client) writePump() {
 
 	for {
 		select {
-		case message, ok := <-c.send:
+		case message, ok := <-c.Send:
 			
 			if !ok {
 				c.Conn.WriteMessage(websocket.CloseMessage, []byte{})
@@ -70,9 +68,9 @@ func (c *Client) writePump() {
 			}
 			w.Write(message)
 			
-			n := len(c.send)
+			n := len(c.Send)
 			for i := 0; i < n; i++ {
-				w.Write(<-c.send)
+				w.Write(<-c.Send)
 			}
 			
 			if err := w.Close(); err != nil {

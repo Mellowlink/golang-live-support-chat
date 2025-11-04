@@ -26,7 +26,7 @@ type Storage interface {
 	SaveSession(session ChatSession) error
 	LoadSession(sessionID string) (ChatSession, error)
 	LoadActiveSessionsByRep(repID string) ([]ChatSession, error)
-	LoadOpenSessions() ([ChatSession, error])
+	LoadOpenSessions() ([]ChatSession, error)
 	// Message Management
 	SaveMessage(msg Message) error
 	LoadMessagesBySession(sessionID string) ([]Message, error)

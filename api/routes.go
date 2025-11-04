@@ -1,6 +1,7 @@
 package api
 
 import (
+	"encoding/json"
 	"log"
 	"net/http"
 	
@@ -39,7 +40,7 @@ func (r *Router) ServeWS(w http.ResponseWriter, req *http.Request) {
 		Hub:    r.Hub,
 		UserID: userID,
 		Conn:   conn,
-		send:   make(chan []byte, 256),
+		Send:   make(chan []byte, 256),
 	}
 	
 	client.Hub.Register <- client
