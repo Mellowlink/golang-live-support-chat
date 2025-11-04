@@ -2,12 +2,13 @@ package models
 
 import "time"
 
+// enums -----------------------
 type SessionStatus int
 const (
 	StatusOpen SessionStatus = iota // new chat, waiting for service rep
 	StatusActive // customer is connected to a rep and chat is live
 	StatusResolved // chat resolved, waiting customer feedback
-	StatusClosed // chat closed, after 72 hours of inactivity (both Active and Resolved follow this rule)
+	StatusClosed // chat closed, after some TBD time of inactivity (both Active and Resolved follow this rule)
 )
 
 type MessageType int
@@ -17,6 +18,21 @@ const (
 	TypeSystem // system message
 )
 
+// interfaces ------------------
+
+// methods required for managing sessions and messages
+type Storage interface {
+	// Session Management
+	SaveSession(session ChatSession) error
+	LoadSession(sessionID string) (ChatSession, error)
+	LoadActiveSessionsByRep(repID string) ([]ChatSession, error)
+	LoadOpenSessions() ([ChatSession, error])
+	// Message Management
+	SaveMessage(msg Message) error
+	LoadMessageBySession(sessionID string) ([]Message, error)
+}
+
+// structs ---------------------
 type User struct {
 	ID	  string	`json:"id"`
 	Name  string	`json:"name"`
